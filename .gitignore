@@ -1,0 +1,26 @@
+# Keep machine state and local credentials out of the shared examples.
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.codex/
+.agents/
+.env
+.env.*
+*.local.toml
+config.local.*
+auth.json*
+credentials.json
+*.key
+*.pem
+*.p12
+*.sqlite*
+*.log
+*.bak
+*.bundle
+*.zip
+backups/
+private/
+sessions/
+memories/
+docs/repository-inventory.md

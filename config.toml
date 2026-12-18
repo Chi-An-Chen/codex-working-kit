@@ -1,0 +1,14 @@
+# 共用偏好。合併至本機 config.toml，既有欄位請原位更新。
+model = "gpt-6.3-astra"
+model_reasoning_effort = "medium"
+plan_mode_reasoning_effort = "max"
+model_context_window = 500000
+web_search = "live"
+model_verbosity = "medium"
+personality = "pragmatic"
+service_tier = "default"
+model_reasoning_summary = "auto"
+
+# 已有 [features] 時，只合併下方的鍵。
+[features]
+memories = true
