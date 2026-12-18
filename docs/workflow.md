@@ -14,13 +14,13 @@ Check the app's existing actions and labels first. If the scope is still unclear
 
 If the answer is yes, the button can say **Remove from album**. A test can add one photo to both albums, remove it from Travel, and verify that Favorites and the library still contain the original. Until the user resolves the choice, keep the photo intact.
 
-## Turn a player's description into a test
+## Listen for a correction
 
-> Make the character jump higher. Actually, the height is fine. If I press jump just after running off a ledge, nothing happens.
+> Turn off all notifications from the shopping app. Actually, I still want to know when my package arrives. I just don't want sale alerts.
 
-The correction matters. Keep jump height unchanged. Game developers call the short window in which a player can still jump after leaving a platform *coyote time*.
+The last sentence narrows the request. A useful response can be as short as “I'll check whether the app lets you mute sale alerts while keeping delivery updates.”
 
-Try pressing jump just before the edge and again just after it on a separate run. Check when the game receives the input and when it stops treating the character as grounded. If the game already allows a grace period, a missed input could explain the symptom. Changing jump height would leave that problem in place.
+With separate switches, change only the one for sales and confirm delivery updates remain on. If the app offers a single switch for everything, leave it on and explain the trade-off. The user has already said which alerts matter.
 
 ## Reproduce a search bug before adding a cache
 

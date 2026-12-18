@@ -29,8 +29,8 @@ If a reversible assumption is enough, state it briefly when useful and proceed. 
 
 Check how the app handles photos shared across albums. If the intended behavior is still unclear, ask, “If the same photo is in Travel and Favorites, should removing it from Travel leave it in Favorites and your library?” Keep the original safe while the choice is unresolved.
 
-### Test a specific symptom before changing the design
+### Follow a correction without asking the same question again
 
-> Make the character jump higher. Actually, the height is fine. When I press jump just after running off a ledge, nothing happens.
+> Turn off all notifications from the shopping app. Actually, I still want to know when my package arrives. I just don't want sale alerts.
 
-Honor the correction and keep jump height unchanged. Check whether the game accepts a jump just after the player leaves the ground. Game developers call that brief grace period *coyote time*. Compare inputs just before and just after the edge. If a grace period already exists, check whether the game registered the input before proposing a longer window.
+The user wants to stop sale alerts and keep delivery updates. Check whether the app has separate switches. If it does, turn off only sale alerts and verify that delivery updates are still on. If there is only one switch, leave it alone and explain that turning it off would also hide delivery updates.

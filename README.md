@@ -36,7 +36,7 @@ Each part works independently. Trying the skill leaves your existing model and i
 | [config.toml](config.toml) | Use GPT-6.3 Astra with `medium` reasoning for everyday work and `max` in Plan Mode. |
 | [SKILL.md](skills/clarify-ambiguous-requirements/SKILL.md) | Separate the outcome I want from a fix I suggested, especially when I correct myself mid-sentence. |
 
-[Set up Codex](docs/setup.md) to merge selected preferences without overwriting local settings. [See the examples](docs/workflow.md) for a missed jump in a game, a slow search box, and a request that's already clear enough to implement.
+[Set up Codex](docs/setup.md) to merge selected preferences without overwriting local settings. [See the examples](docs/workflow.md) for muting sale alerts while keeping delivery updates, fixing a search box, and recognizing when a request is clear enough to act on.
 
 ## License
 
