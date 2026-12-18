@@ -1,42 +1,52 @@
 # Codex Working Kit
 
-I use this kit to give Codex my everyday working agreements, set different reasoning levels for coding and planning, and help it spot requests that could mean two different things.
+I use Codex to build small prototypes, debug software, and plan experiments. This kit shares my [working agreements](AGENTS.md), [model preferences](config.toml), and one standalone skill, [`refine-user-intent`](skills/refine-user-intent/SKILL.md).
+
+The skill turns a rough idea into a task you can test. It also works when you know exactly what change to ask for but are less sure it will solve the problem.
 
 ## Try the skill
 
-Imagine a photo appears in both **Travel** and **Favorites**. You ask Codex to add a button that removes the photo from Travel. Should the photo disappear from Favorites too?
-
-That question changes the code, the test, and what happens to the original photo. The [clarify-ambiguous-requirements skill](skills/clarify-ambiguous-requirements/SKILL.md) helps Codex spot decisions like this before it acts.
+Already using `clarify-ambiguous-requirements`? Follow the [migration steps](docs/setup.md#upgrade-from-clarify-ambiguous-requirements) to keep one installation.
 
 Paste this line into a Codex chat with Skill Installer available.
 
 ```text
-$skill-installer Install https://github.com/Chi-An-Chen/codex-working-kit/tree/main/skills/clarify-ambiguous-requirements
+$skill-installer Install https://github.com/Chi-An-Chen/codex-working-kit/tree/main/skills/refine-user-intent
 ```
 
-Open a new chat and try this prompt.
+Then open a new chat and try this.
 
 ```text
-$clarify-ambiguous-requirements
-Add a button to remove a photo from an album. I want the photo gone.
-What should we clarify before writing code? Don't change any files yet.
+$refine-user-intent
+I want a tiny phone game where you dodge rain by sliding under awnings.
+Make the street look incredible. Actually, I want to know if barely
+making it under cover feels fun. One thumb, no art budget.
+Rewrite this as a prompt for a coding agent. Don't build it yet.
 ```
 
-A useful reply would ask, “If I remove a photo from Travel, should it stay in Favorites and in my library?” Once you answer, Codex can turn that choice into a test.
+**Example output**
 
-You can also let Codex choose the skill automatically. Mention it by name when you want to be sure it runs. For an offline install or an update, see the [setup guide](docs/setup.md#install-the-skill-from-a-local-copy).
+> Build a one-screen prototype with placeholder shapes. Let me drag a character under an awning with one thumb just before the rain hits. Make the warning time adjustable and let me retry instantly. Check that reaching cover before the first drop counts as safe and arriving just after it counts as wet. Show me both timings so I can judge whether a narrow escape feels fair. Leave final artwork for later.
 
-## Use the parts you want
+The rewritten prompt gives the developer something concrete to test and leaves the judgment about fun with the player. The skill stops at the prompt because that is what you asked for.
 
-Each part works independently. Trying the skill leaves your existing model and instructions in place.
+## When does Codex wait?
 
-| File | What I use it for |
+| Your request | Expected behavior |
 | --- | --- |
-| [AGENTS.md](AGENTS.md) | Give Codex room to make reversible decisions, investigate root causes, and verify its work. |
-| [config.toml](config.toml) | Use GPT-6.3 Astra with `medium` reasoning for everyday work and `max` in Plan Mode. |
-| [SKILL.md](skills/clarify-ambiguous-requirements/SKILL.md) | Separate the outcome I want from a fix I suggested, especially when I correct myself mid-sentence. |
+| “Tell me what you think I mean.” | Restate the goal and the important assumption, then stop. |
+| “Show me the approach and wait for my approval.” | Explain the proposed change and how to check it. Wait for your reply. |
+| “Build it.” A product choice or research question is still open. | Recommend a direction and ask about the choice before committing to it. |
+| “Build it.” A local test can settle the remaining uncertainty. | Run the test within scope, use the evidence, and verify the result. |
 
-[Set up Codex](docs/setup.md) to merge selected preferences without overwriting local settings. [See the examples](docs/workflow.md) for muting sale alerts while keeping delivery updates, fixing a search box, and recognizing when a request is clear enough to act on.
+Codex can select the skill automatically. Mention `$refine-user-intent` explicitly when you want to use it. Routine edits can go straight to implementation.
+
+## Use the parts independently
+
+- [Setup and migration](docs/setup.md) covers local installation, updates, and rollback. The skill works with your existing model and instructions.
+- [Worked examples](docs/workflow.md) show how to clarify a product choice, test a proposed fix, and challenge a research claim.
+- [AGENTS.md](AGENTS.md) sets expectations for autonomy, evidence, and communication across projects.
+- [config.toml](config.toml) contains my optional defaults, including `medium` reasoning for everyday work and `max` in Plan Mode.
 
 ## License
 

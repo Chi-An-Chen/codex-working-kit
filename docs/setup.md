@@ -4,14 +4,23 @@
 
 Choose the Codex environment you want to change. `CODEX_HOME` points to its configuration directory and defaults to `~/.codex`. Back up any files you plan to edit. If a file is a symbolic link, check its destination first.
 
+## Upgrade from clarify-ambiguous-requirements
+
+`refine-user-intent` replaces `clarify-ambiguous-requirements`. It also covers clear requests with an untested solution, prototype design, and research questions. The old installation URL and manual invocation name have changed.
+
+1. Check where you installed the previous skill. Look under `$CODEX_HOME/skills` (usually `~/.codex/skills`), `~/.agents/skills`, or a project's `.agents/skills`.
+2. Move the old `clarify-ambiguous-requirements` folder to a backup location outside all skill directories. Renaming it inside `skills` can leave it discoverable.
+3. Install the new folder with [Skill Installer](../README.md#try-the-skill) or the local instructions below. Keep any local customizations for comparison. Update saved prompts to use `$refine-user-intent`.
+4. In a new session, verify the new name appears once and the old name is gone. To revert, move the new folder out and restore your backup.
+
 ## Install the skill from a local copy
 
-If you used [Skill Installer](../README.md#try-the-skill), skip to verification below. Otherwise, copy the entire [skill folder](../skills/clarify-ambiguous-requirements) into the `skills` directory under your Codex home. Keep the folder name so the final path ends in `skills/clarify-ambiguous-requirements/SKILL.md`.
+If you used [Skill Installer](../README.md#try-the-skill), skip to verification below. Otherwise, copy the entire [skill folder](../skills/refine-user-intent) into the `skills` directory under your Codex home. Keep the folder name so the final path ends in `skills/refine-user-intent/SKILL.md`.
 
 On macOS or Linux, run the following from the root of the downloaded or cloned repository. The second `mkdir` stops the copy if the destination already exists.
 
 ```bash
-name=clarify-ambiguous-requirements
+name=refine-user-intent
 dest="${CODEX_HOME:-$HOME/.codex}/skills"
 test -f "skills/$name/SKILL.md" &&
   mkdir -p "$dest" &&
@@ -19,7 +28,7 @@ test -f "skills/$name/SKILL.md" &&
   cp "skills/$name/SKILL.md" "$dest/$name/"
 ```
 
-**Verify the installation.** Open a new chat and look for `clarify-ambiguous-requirements` in the Codex CLI `/skills` list. Try the [photo album prompt](../README.md#try-the-skill). If the skill is missing, check the selected environment and restart Codex.
+**Verify the installation.** Open a new chat and look for `refine-user-intent` in the Codex CLI `/skills` list. Try the [game prompt](../README.md#try-the-skill). If the skill is missing, check the selected environment and restart Codex.
 
 **Update an existing copy.** Compare the two versions of `SKILL.md` first. Move the old folder outside `skills` as a backup, then reinstall. Reapply any local edits you want to keep.
 

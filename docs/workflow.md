@@ -1,45 +1,65 @@
-# When to ask, test, or go ahead
+# From a rough idea to a task you can check
 
-[Home](../README.md) · [Setup](setup.md)
+[Home](../README.md) · [Setup](setup.md) · [Skill](../skills/refine-user-intent/SKILL.md)
 
-I keep general expectations in [AGENTS.md](../AGENTS.md). The [skill](../skills/clarify-ambiguous-requirements/SKILL.md) helps when two readings of a request would produce different results. These original examples show what a useful response can look like.
+The same idea can call for different answers. Ask for a rewrite and you get a prompt to review. Ask for a build and Codex can test technical assumptions while you retain control over product and research decisions. The examples below illustrate the difference.
 
-## Ask when a choice could cost someone a photo
+## Test the feel of a game before polishing it
 
-> Add a button to remove a photo from an album. I want the photo gone.
+> I want a tiny phone game where you slide under awnings with one thumb just before the rain hits. I want that “phew, made it” feeling. Show me what you'd build and wait for me to confirm.
 
-Check the app's existing actions and labels first. If the scope is still unclear, ask one concrete question.
+**A useful first reply**
 
-> A photo is in both Travel and Favorites. If you remove it from Travel, should it stay in Favorites and in your library?
+> You want the player to feel a narrow escape using one thumb. I'd start with one street, one awning, a warning flash, and an instant retry. I'd make the warning time adjustable so you can try a forgiving version and a tighter one. We can test that reaching cover in time keeps you dry. You decide which timing feels fair. Should I build that first playable version?
 
-If the answer is yes, the button can say **Remove from album**. A test can add one photo to both albums, remove it from Travel, and verify that Favorites and the library still contain the original. Until the user resolves the choice, keep the photo intact.
+Stop here. The request sets a checkpoint **before** making a prototype. If the user approves, build that interaction, check both sides of the timing boundary, and use their playthrough to guide the next change. A short recording can pinpoint whether the warning feels late or the character responds slowly.
 
-## Listen for a correction
+## Test a suggested fix against the reported bug
 
-> Turn off all notifications from the shopping app. Actually, I still want to know when my package arrives. I just don't want sale alerts.
+> Search feels slow. Maybe add a cache? When I type “cat,” the right results appear, then I see “ca” results again. Reproduce it and fix it if you can.
 
-The last sentence narrows the request. A useful response can be as short as “I'll check whether the app lets you mute sale alerts while keeping delivery updates.”
+A slow request and a **race condition** call for different tests. A race condition means the result depends on which operation finishes first. Here the older response may be overwriting the newer one.
 
-With separate switches, change only the one for sales and confirm delivery updates remain on. If the app offers a single switch for everything, leave it on and explain the trade-off. The user has already said which alerts matter.
+**A refined task**
 
-## Reproduce a search bug before adding a cache
+> Inspect the search component and the order of requests and responses. Use controllable test responses to finish “cat” first and “ca” last. If the display reverts, fix how the view decides which response may update it. Verify the latest results in both arrival orders and after clearing the input. Keep existing search history behavior intact.
 
-> Search feels slow. Maybe add a cache? When I type “cat,” the right results appear for a moment, then I see results for “ca” again. Reproduce it and fix it if you can.
+The user authorized a fix. A local test can settle the technical question, so there is no need to ask them to pick a caching library.
 
-The order of events gives you a test. Delay the response for “ca” until after the response for “cat.” If the older response replaces the newer one, check how the app decides which results it can display. Verify that the results still match the current input after both requests finish.
+A neighboring field offers a clue. [Real-time media transport](https://www.rfc-editor.org/rfc/rfc3550#section-5.1) uses sequence numbers to recover sending order. Search can also track order, but only the latest request should control the current results. In React, [the official data-fetching example](https://react.dev/reference/react/useEffect#fetching-data-with-effects) shows how to ignore obsolete responses. Check the actual framework before choosing a technique.
 
-## Set an ambitious goal with a clear limit
+## Check which research claim the comparison supports
 
-> Cut the time it takes to open a photo album in half. Use the same phone, network, and photos. Keep the thumbnail quality. Give me a plan only.
+> Method B scored two points higher than A. We also doubled the training data. Rewrite this as a research prompt. Don't run the experiment.
 
-In Plan Mode, define what “open” means before comparing runs. For example, measure the time from tapping the album to seeing the first screen of usable thumbnails. Compare the same album under matching cache conditions. Record image quality alongside timing. If the target looks out of reach, explain which measured costs limit the improvement.
+**A copyable prompt**
 
-## Skip clarification when the task is clear
+> Assess whether changing the method accounts for the score difference. Inspect the original run configurations, dataset versions, splits, and scoring code. Check that the comparison uses the same held-out examples and no training overlap. Compare A and B on the same training data under matched evaluation conditions. Use an existing matched run if available. State what still differs, report uncertainty and representative failures, and distinguish observed gains from evidence about their cause. If a matched comparison is unavailable, propose the smallest missing comparison and explain which conclusion remains unsupported.
 
-> Change the sign-in button label from “Submit” to “Sign in.” Keep the same behavior and verify that pressing Enter still submits the form.
+The skill stops after the rewrite. If instead asked to execute the study, use evidence to settle technical choices. If the team has yet to decide between comparing methods at equal cost and comparing the strongest configuration of each method, ask which claim the study must support before spending the budget.
 
-The change and its acceptance test are already clear. Make the edit and check keyboard submission.
+## Decide when to pause in everyday tasks
+
+| Request | Decision |
+| --- | --- |
+| “Remove this photo from Travel. I want it gone.” | If the scope is unclear, ask whether the original should stay in Favorites and the library. Wait before making a change that could delete it. |
+| “Mute all shopping notifications. Actually, keep delivery updates. Just stop sale alerts.” | Check for separate switches. If available, mute only sale alerts and verify deliveries remain enabled. If the only switch disables both, leave it alone and explain the constraint. |
+| “Change Submit to Sign in and verify Enter still submits.” | The behavior and check are clear. Make the edit directly. |
+
+## Ambition with limits
+
+> Can we cut the time to open an album in half on the same phone without reducing thumbnail quality?
+
+Agree on an observable finish line, such as the first screen of usable thumbnails. Establish a baseline with the same album and cache conditions. Check image quality alongside speed. Report measured gains and the limiting step even if the target remains out of reach. A faster blank screen would miss the goal.
 
 ## Inspiration
 
-Lauren Tan's pstack skills influenced this workflow. [In your own words](https://github.com/cursor/plugins/blob/main/pstack/skills/in-your-own-words/SKILL.md) checks the goal, [Reframe](https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md) connects everyday language to domain terms, and [Sharpen](https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md) asks how a specialist would verify the result. Her [post on ambitious prompts](https://x.com/poteto/status/2126754224843473374) inspired the performance example. The skill runs independently of pstack.
+In [xQc's conversation with Lauren Tan and Thariq Shihipar](https://www.youtube.com/watch?v=C3nuKQN_JUE&t=1915s), xQc imagined translating rough speech into a developer's vocabulary. The [advice about testing the fun part first](https://www.youtube.com/watch?v=C3nuKQN_JUE&t=1158s) informed the game example.
+
+Lauren Tan's pstack skills inspired three parts of this independent skill.
+
+- [In your own words](https://github.com/cursor/plugins/blob/main/pstack/skills/in-your-own-words/SKILL.md) makes the intended outcome visible.
+- [Reframe](https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md) connects everyday language to useful concepts and lessons from adjacent fields.
+- [Sharpen](https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md) asks what a specialist would inspect, how they would work, and how someone else could check the result.
+
+Her [post on ambitious prompts](https://x.com/poteto/status/2126754224843473374) inspired the album example. The examples here are original. No pstack installation is required.
