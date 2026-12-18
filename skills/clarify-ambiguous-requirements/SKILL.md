@@ -21,8 +21,16 @@ Identify the gap a specialist would check first. Pick an observable success crit
 
 If a reversible assumption is enough, state it briefly when useful and proceed. If a consequential choice remains, give a short plain-language interpretation and ask the question whose answer changes the decision. Continue independent work. For a request to clarify, plan, or rewrite only, stop at that deliverable. For authorized implementation, carry the clarified task through verification without a routine approval loop.
 
-## Example
+## Examples
 
-“四路影像看起來慢，可能要換模型。其實單路很順，四路跑久了畫面會落後，不能多丟幀。”
+### Ask when the answer changes what gets deleted
 
-The key symptom is growing delay under sustained load. Compare capture-to-display delay and dropped frames over time on the same input. Check queue growth and inference time before recommending a model change. A higher frame rate alone could hide an increasing backlog.
+> Add a button to remove a photo from an album. I want the photo gone.
+
+Check how the app handles photos shared across albums. If the intended behavior is still unclear, ask, “If the same photo is in Travel and Favorites, should removing it from Travel leave it in Favorites and your library?” Keep the original safe while the choice is unresolved.
+
+### Test a specific symptom before changing the design
+
+> Make the character jump higher. Actually, the height is fine. When I press jump just after running off a ledge, nothing happens.
+
+Honor the correction and keep jump height unchanged. Check whether the game accepts a jump just after the player leaves the ground. Game developers call that brief grace period *coyote time*. Compare inputs just before and just after the edge. If a grace period already exists, check whether the game registered the input before proposing a longer window.

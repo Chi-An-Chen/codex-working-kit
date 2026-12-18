@@ -1,39 +1,43 @@
 # Codex Working Kit
 
-我用 Codex 寫程式、排查問題，也用它規劃研究。這裡分享我的日常設定，以及我怎麼讓 Codex 在動手前分清楚「我想改善的結果」和「我猜可能有效的做法」。
+I use this kit to give Codex my everyday working agreements, set different reasoning levels for coding and planning, and help it spot requests that could mean two different things.
 
-例如，我說「搜尋太慢了，幫我加快取」，接著又補了一句「其實是打字很快時，舊結果會蓋掉新結果」。這時我希望 Codex 先查請求回傳的順序。即使快取讓每個請求都更快，畫面仍可能顯示錯的內容。
+## Try the skill
 
-## 挑一部分開始
+Imagine a photo appears in both **Travel** and **Favorites**. You ask Codex to add a button that removes the photo from Travel. Should the photo disappear from Favorites too?
 
-| 想調整的行為 | 使用的檔案 | 我的做法 |
-| --- | --- | --- |
-| 平常如何做決定、驗證和回報 | [AGENTS.md](AGENTS.md) | 可逆的決定直接做，關鍵取捨才提問。研究結論要有相稱的證據。 |
-| 一般任務與規劃的推理強度 | [config.toml](config.toml) | GPT-6.3 Astra 日常用 `medium`，Plan Mode 用 `max`。 |
-| 如何處理口述、自我更正與矛盾需求 | [clarify-ambiguous-requirements](skills/clarify-ambiguous-requirements/SKILL.md) | 有多種解讀且會改變結果時，先找證據，再問仍無法判斷的問題。 |
+That question changes the code, the test, and what happens to the original photo. The [clarify-ambiguous-requirements skill](skills/clarify-ambiguous-requirements/SKILL.md) helps Codex spot decisions like this before it acts.
 
-三者可以分開使用。只想試 Skill 的話，保留你原來的模型和全域指引即可。
-
-## 先試一次需求釐清
-
-在有 Skill Installer 的 Codex 對話中貼上這一行即可安裝。
+Paste this line into a Codex chat with Skill Installer available.
 
 ```text
-$skill-installer 請安裝 https://github.com/Chi-An-Chen/codex-working-kit/tree/main/skills/clarify-ambiguous-requirements
+$skill-installer Install https://github.com/Chi-An-Chen/codex-working-kit/tree/main/skills/clarify-ambiguous-requirements
 ```
 
-已下載 ZIP 或 clone 專案的讀者也可以[從本機安裝](docs/setup.md#從本機安裝-skill)。安裝後另開對話，試著提出兩個可能衝突的要求。
+Open a new chat and try this prompt.
 
 ```text
 $clarify-ambiguous-requirements
-搜尋每筆都要顯示，但畫面只能保留最後一次查詢。請幫我釐清驗收條件，先不要改程式。
+Add a button to remove a photo from an album. I want the photo gone.
+What should we clarify before writing code? Don't change any files yet.
 ```
 
-一個有用的追問是「先送出 A、再送出 B，若 B 先回來，A 晚到時還能改變畫面嗎？」這個答案會直接影響程式和測試。日常使用可省略 Skill 名稱，讓 Codex 自行判斷是否載入。
+A useful reply would ask, “If I remove a photo from Travel, should it stay in Favorites and in my library?” Once you answer, Codex can turn that choice into a test.
 
-## 接著讀
+You can also let Codex choose the skill automatically. Mention it by name when you want to be sure it runs. For an offline install or an update, see the [setup guide](docs/setup.md#install-the-skill-from-a-local-copy).
 
-- [安裝、合併設定與還原](docs/setup.md) 說明檔案放哪裡、哪些偏好可保留，以及如何驗證。
-- [工作方式與實例](docs/workflow.md) 用除錯、研究和小修改說明何時需要釐清、何時直接做。
+## Use the parts you want
 
-這份設定只列出共用偏好。帳號、憑證、專案權限和工具連線由各自的環境管理。
+Each part works independently. Trying the skill leaves your existing model and instructions in place.
+
+| File | What I use it for |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Give Codex room to make reversible decisions, investigate root causes, and verify its work. |
+| [config.toml](config.toml) | Use GPT-6.3 Astra with `medium` reasoning for everyday work and `max` in Plan Mode. |
+| [SKILL.md](skills/clarify-ambiguous-requirements/SKILL.md) | Separate the outcome I want from a fix I suggested, especially when I correct myself mid-sentence. |
+
+[Set up Codex](docs/setup.md) to merge selected preferences without overwriting local settings. [See the examples](docs/workflow.md) for a missed jump in a game, a slow search box, and a request that's already clear enough to implement.
+
+## License
+
+[MIT License](LICENSE) © 2026 Chi-An-Chen

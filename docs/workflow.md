@@ -1,39 +1,45 @@
-# 我怎麼用 Codex 釐清需求
+# When to ask, test, or go ahead
 
-[回到首頁](../README.md) · [安裝與設定](setup.md)
+[Home](../README.md) · [Setup](setup.md)
 
-我把長期有效的工作原則放在 [AGENTS.md](../AGENTS.md)，例如可逆的決定自己做、修完要驗證、證據不足要交代限制。[Skill](../skills/clarify-ambiguous-requirements/SKILL.md) 則處理一個比較窄的問題：同一句話可以導向幾種不同的做法，該怎麼判斷我真正要的結果？
+I keep general expectations in [AGENTS.md](../AGENTS.md). The [skill](../skills/clarify-ambiguous-requirements/SKILL.md) helps when two readings of a request would produce different results. These original examples show what a useful response can look like.
 
-以下是示例。每一段都可以換成自己專案的輸入和限制。
+## Ask when a choice could cost someone a photo
 
-## 除錯時保留有用的口語細節
+> Add a button to remove a photo from an album. I want the photo gone.
 
-> 搜尋好像太慢，可能要加快取。等一下，打字其實很順，只有連打幾個字再停下來，畫面才會跳回之前的結果。請先找出原因，若能重現就修正並補測試。
+Check the app's existing actions and labels first. If the scope is still unclear, ask one concrete question.
 
-「加快取」是猜測，「停下來才跳回去」是能拿來重現的線索。先讓兩筆查詢依序送出，再讓第二筆提早回來。如果舊結果覆蓋了新結果，就能查前端如何決定哪一筆回應可以更新畫面。若沒有重現，繼續檢查其他可能原因。
+> A photo is in both Travel and Favorites. If you remove it from Travel, should it stay in Favorites and in your library?
 
-假設產品已明確要求只顯示最後一次查詢，驗收時就檢查回應順序顛倒後，畫面是否仍符合最後的輸入。若同時要求逐筆展示，先釐清歷史紀錄與目前結果是否要分開顯示。
+If the answer is yes, the button can say **Remove from album**. A test can add one photo to both albums, remove it from Travel, and verify that Favorites and the library still contain the original. Until the user resolves the choice, keep the photo intact.
 
-## 改善效能時把目標和限制一起交代
+## Turn a player's description into a test
 
-> 四路影像跑久了會越來越落後。我想把端到端延遲降到原來的一半。硬體、輸入影片和模型固定，不能增加掉幀率。先規劃怎麼驗證，不要改程式。
+> Make the character jump higher. Actually, the height is fine. If I press jump just after running off a ledge, nothing happens.
 
-這類工作我會進入 Plan Mode。先定義延遲從哪個時間點量到哪個時間點，再比較不同階段的排隊與處理時間。平均 FPS 相同時，畫面仍可能越積越慢。驗收要同時看延遲分布、測試時長與掉幀率。
+The correction matters. Keep jump height unchanged. Game developers call the short window in which a player can still jump after leaving a platform *coyote time*.
 
-「減半」是這個例子的挑戰目標。若量測結果顯示固定成本已超過目標，就交代限制、實測結果和可行選項。不能靠丟棄更多影格達標。
+Try pressing jump just before the edge and again just after it on a separate run. Check when the game receives the input and when it stops treating the character as grounded. If the game already allows a grace period, a missed input could explain the symptom. Changing jump height would leave that problem in place.
 
-## 研究時先界定證據能回答的問題
+## Reproduce a search bug before adding a cache
 
-> 方法 B 比 A 高兩個百分點，但訓練資料也多了一倍。請判斷這能否支持「改良來自新方法」，再給我一個優先做的對照實驗。
+> Search feels slow. Maybe add a cache? When I type “cat,” the right results appear for a moment, then I see results for “ca” again. Reproduce it and fix it if you can.
 
-先查兩組實驗的資料、切分方式和評估條件。若方法和資料量同時改變，這個分數只能描述當前兩組設定的差異。可先固定相同資料和評估流程，再比較 A、B。準備投稿時仍要依論點檢查重複性、誤差與失敗案例。
+The order of events gives you a test. Delay the response for “ca” until after the response for “cat.” If the older response replaces the newer one, check how the app decides which results it can display. Verify that the results still match the current input after both requests finish.
 
-## 條件已經清楚時直接做
+## Set an ambitious goal with a clear limit
 
-> 把登入按鈕的「送出」改成「登入」，維持原有流程，確認鍵盤仍能提交。
+> Cut the time it takes to open a photo album in half. Use the same phone, network, and photos. Keep the thumbnail quality. Give me a plan only.
 
-這項修改已有明確的範圍和驗收方法，可以直接改字並驗證。若只想整理提示詞，明說「只改寫需求，先不要實作」即可。
+In Plan Mode, define what “open” means before comparing runs. For example, measure the time from tapping the album to seeing the first screen of usable thumbnails. Compare the same album under matching cache conditions. Record image quality alongside timing. If the target looks out of reach, explain which measured costs limit the improvement.
 
-## 設計參考
+## Skip clarification when the task is clear
 
-這個 Skill 參考了 Lauren Tan 在 pstack 中的三個做法：[重述目標](https://github.com/cursor/plugins/blob/main/pstack/skills/in-your-own-words/SKILL.md)、[用領域術語重述問題](https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md)與[補足方法和驗證依據](https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md)。關於挑戰目標，可參考她的[原始貼文](https://x.com/poteto/status/2126754224843473374)。使用這份 Skill 不需要安裝 pstack。
+> Change the sign-in button label from “Submit” to “Sign in.” Keep the same behavior and verify that pressing Enter still submits the form.
+
+The change and its acceptance test are already clear. Make the edit and check keyboard submission.
+
+## Inspiration
+
+Lauren Tan's pstack skills influenced this workflow. [In your own words](https://github.com/cursor/plugins/blob/main/pstack/skills/in-your-own-words/SKILL.md) checks the goal, [Reframe](https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md) connects everyday language to domain terms, and [Sharpen](https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md) asks how a specialist would verify the result. Her [post on ambitious prompts](https://x.com/poteto/status/2126754224843473374) inspired the performance example. The skill runs independently of pstack.
